@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Saham IDX — ARA/ARB & Average</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Kalkulator Saham IDX</h1>
+      <p>Simulasi Tabel ARA/ARB Otomatis (Fraksi Harga BEI) & Average Saham</p>
+    </header>
+
+    <main>
+      <!-- Bagian 1: Kalkulator & Tabel ARA/ARB -->
+      <section class="card">
+        <h2>Tabel ARA / ARB Otomatis</h2>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="basePrice">Harga Penutupan Sebelumnya (Rp)</label>
+            <input type="number" id="basePrice" value="1000" min="1" step="1" placeholder="Contoh: 1000" />
+          </div>
+          <div class="input-group">
+            <label for="daysCount">Jumlah Hari Simulasi</label>
+            <select id="daysCount">
+              <option value="5">5 Hari</option>
+              <option value="10" selected>10 Hari</option>
+              <option value="15">15 Hari</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="isFca" />
+          <span>Papan Pemantauan Khusus (FCA ±10%, minimal Rp1)</span>
+        </label>
+
+        <div class="btn-row">
+          <button id="btnCalcAra" class="btn-primary">Hitung Tabel</button>
+          <span id="tickInfo" class="badge">Fraksi: Rp5</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="araTable">
+            <thead>
+              <tr>
+                <th>Hari</th>
+                <th>ARA (Rp)</th>
+                <th>% ARA</th>
+                <th>ARB (Rp)</th>
+                <th>% ARB</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bagian 2: Kalkulator Average Saham -->
+      <section class="card">
+        <h2>Kalkulator Average Saham</h2>
+        <p class="subtitle">Tambahkan beberapa kali pembelian (1 lot = 100 lembar).</p>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="buyFee">Fee Beli Broker (%)</label>
+            <input type="number" id="buyFee" value="0.15" min="0" step="0.01" />
+          </div>
+          <div class="input-group">
+            <label for="sellFee">Fee Jual Broker (%)</label>
+            <input type="number" id="sellFee" value="0.25" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div id="avgRows" class="avg-rows"></div>
+
+        <div class="btn-row">
+          <button id="btnAddRow" class="btn-secondary">+ Tambah Baris</button>
+          <button id="btnCalcAvg" class="btn-primary">Hitung Average</button>
+          <button id="btnResetAvg" class="btn-danger">Reset</button>
+        </div>
+
+        <div class="result-grid" id="avgResult">
+          <div class="result-box">
+            <span>Total Lot</span>
+            <strong id="resLot">0 Lot</strong>
+          </div>
+          <div class="result-box">
+            <span>Average (Tanpa Fee)</span>
+            <strong id="resAvgRaw">Rp0</strong>
+          </div>
+          <div class="result-box highlight">
+            <span>Average (+ Fee Beli)</span>
+            <strong id="resAvgNet">Rp0</strong>
+          </div>
+          <div class="result-box">
+            <span>Total Nilai Beli</span>
+            <strong id="resTotalValue">Rp0</strong>
+          </div>
+          <div class="result-box highlight-green">
+            <span>Titik Impas (BEP Jual)</span>
+            <strong id="resBep">Rp0</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Disclaimer: Alat bantu simulasi perhitungan saham IDX, bukan ajakan membeli atau menjual saham tertentu.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
